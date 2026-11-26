@@ -1,0 +1,10 @@
+.page-loader {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-muted);
+}
+
+.page-loader--inline {
+  min-height: 240px;
+}

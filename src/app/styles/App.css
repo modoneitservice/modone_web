@@ -1,0 +1,96 @@
+:root {
+  /* brand */
+  --color-primary: #2caf53;
+  --color-primary-dark: #239746;
+  --color-primary-disabled: #8bc99e;
+  --color-brand-text: #674b47;
+
+  /* text & surfaces */
+  --color-text: #202520;
+  --color-text-muted: #536358;
+  --color-surface: #fff;
+  --color-surface-muted: #f3f3f3;
+  --color-page: #f5f7f5;
+  --color-danger: #b42318;
+  --color-danger-bg: #fff0f0;
+
+  --radius-md: 10px;
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--color-text);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.app-error {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  gap: 16px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- shared buttons (use on <button> or <Link>) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+.btn--primary:disabled {
+  background: var(--color-primary-disabled);
+  cursor: not-allowed;
+}
+
+.btn--ghost {
+  background: var(--color-surface);
+  border-color: #cfd6d1;
+  color: var(--color-text);
+}
+
+.btn--ghost:hover {
+  background: var(--color-surface-muted);
+}
