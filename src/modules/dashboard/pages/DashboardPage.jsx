@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useSession } from "@/modules/auth";
-import { COMPANY_ROUTES } from "@/modules/companies";
+import { COMPANY_ROUTES } from "@/modules/company";
 import { SUPPLIER_ROUTES } from "@/modules/suppliers";
 import PageHeader from "@/shared/components/PageHeader";
 import { DASHBOARD_TEXT } from "../config/dashboard.config";

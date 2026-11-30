@@ -6,6 +6,9 @@ const CONNECTION_ERROR = "Unable to connect to server. Please try again.";
  * Generic form state for "add / edit" screens.
  *  - validate(values) -> { fieldName: "message" } (empty object = valid)
  *  - onSubmit(values) -> { success: boolean, message?: string }
+ *
+ * setField(name)      -> returns an onChange handler for <input>/<select>/<textarea>/checkbox
+ * updateFields(patch) -> sets several fields at once (e.g. { a: 1, b: 2 })
  */
 export function useForm({ initialValues, validate, onSubmit }) {
   const [values, setValues] = useState(initialValues);
@@ -13,10 +16,20 @@ export function useForm({ initialValues, validate, onSubmit }) {
   const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
+  const updateFields = (patch) => {
+    setValues((v) => ({ ...v, ...patch }));
+    setErrors((e) => {
+      const touched = Object.keys(patch).filter((k) => e[k]);
+      if (touched.length === 0) return e;
+      const next = { ...e };
+      touched.forEach((k) => delete next[k]);
+      return next;
+    });
+  };
+
   const setField = (name) => (event) => {
-    const { value } = event.target;
-    setValues((v) => ({ ...v, [name]: value }));
-    setErrors((e) => (e[name] ? { ...e, [name]: undefined } : e));
+    const { type, checked, value } = event.target;
+    updateFields({ [name]: type === "checkbox" ? checked : value });
   };
 
   async function handleSubmit(event) {
@@ -43,5 +56,5 @@ export function useForm({ initialValues, validate, onSubmit }) {
     }
   }
 
-  return { values, errors, submitError, submitting, setField, handleSubmit };
+  return { values, errors, submitError, submitting, setField, updateFields, handleSubmit };
 }
