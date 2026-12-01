@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { ProtectedRoute, authRoutes } from "@/modules/auth";
-import { companyRoutes } from "@/modules/companies";
+import { companyRoutes } from "@/modules/company";
 import { DASHBOARD_ROUTES, dashboardRoutes } from "@/modules/dashboard";
 import { supplierRoutes } from "@/modules/suppliers";
 import PageLoader from "@/shared/components/PageLoader";

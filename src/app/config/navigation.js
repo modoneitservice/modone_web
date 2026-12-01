@@ -1,4 +1,4 @@
-import { COMPANY_ROUTES } from "@/modules/companies";
+import { COMPANY_ROUTES } from "@/modules/company";
 import { DASHBOARD_ROUTES } from "@/modules/dashboard";
 import { SUPPLIER_ROUTES } from "@/modules/suppliers";
 
